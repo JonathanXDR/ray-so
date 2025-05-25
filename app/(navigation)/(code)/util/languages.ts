@@ -30,6 +30,10 @@ export const LANGUAGES: { [index: string]: Language } = {
     extensions: ["clj", "cljs", "cljc", "edn"],
     src: () => import("shiki/langs/clojure.mjs"),
   },
+  console: {
+    name: "Console",
+    src: () => import("shiki/langs/console.mjs"),
+  },
   crystal: {
     name: "Crystal",
     extensions: ["cr"],
@@ -39,6 +43,10 @@ export const LANGUAGES: { [index: string]: Language } = {
     name: "CSS",
     extensions: ["css"],
     src: () => import("shiki/langs/css.mjs"),
+  },
+  cypher: {
+    name: "Cypher",
+    src: () => import("shiki/langs/cypher.mjs"),
   },
   dart: {
     name: "Dart",
@@ -89,6 +97,10 @@ export const LANGUAGES: { [index: string]: Language } = {
     name: "Go",
     extensions: ["go"],
     src: () => import("shiki/langs/go.mjs"),
+  },
+  hcl: {
+    name: "HCL",
+    src: () => import("shiki/langs/hcl.mjs"),
   },
   haskell: {
     name: "Haskell",
@@ -254,6 +266,10 @@ export const LANGUAGES: { [index: string]: Language } = {
     name: "TSX",
     extensions: ["tsx"],
     src: () => import("shiki/langs/tsx.mjs"),
+  },
+  v: {
+    name: "V",
+    src: () => import("shiki/langs/v.mjs"),
   },
   vue: {
     name: "Vue",

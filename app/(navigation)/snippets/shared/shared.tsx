@@ -2,21 +2,15 @@
 
 import { Button } from "@/components/button";
 import { ButtonGroup } from "@/components/button-group";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/dropdown-menu";
 import { Kbd, Kbds } from "@/components/kbd";
 import { ScrollArea } from "@/components/scroll-area";
+import { isTouchDevice } from "@/utils/isTouchDevice";
 import { ChevronDownIcon, CopyClipboardIcon, DownloadIcon, PlusCircleIcon } from "@raycast/icons";
-import SelectionArea, { SelectionEvent } from "@viselect/react";
+import { SelectionArea, SelectionEvent } from "@viselect/react";
 import copy from "copy-to-clipboard";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { isTouchDevice } from "../../../../utils/isTouchDevice";
 import styles from "../[[...slug]]/snippets.module.css";
 import { SnippetsIcon } from "../components/Icons";
 import { InfoDialog } from "../components/InfoDialog";
@@ -229,7 +223,6 @@ export function Shared({ snippets }: { snippets: Snippet[] }) {
                       <Kbd>C</Kbd>
                     </Kbds>
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator />
                 </DropdownMenuContent>
               </DropdownMenu>
             </ButtonGroup>

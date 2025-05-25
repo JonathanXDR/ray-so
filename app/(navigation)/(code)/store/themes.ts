@@ -1055,12 +1055,10 @@ const themeBackgroundAtom = atom<string>((get) => {
 
 const themeFontAtom = atom<Font | null>((get) => get(themeAtom)?.font || "jetbrains-mono");
 
-const themeLineNumbersAtom = atom<boolean, [boolean], void>(
-  (get) => get(showLineNumbersAtom) ?? (get(themeAtom).lineNumbers || false),
-  (get, set, newValue: boolean) => {
-    set(showLineNumbersAtom, newValue);
-  },
-);
+const themeLineNumbersAtom = atom<boolean>((get) => {
+  const theme = get(themeAtom);
+  return theme.partner ? theme.lineNumbers || false : (get(showLineNumbersAtom) ?? false);
+});
 
 const unlockedThemesAtom = atomWithStorage<Theme["id"][]>("unlockedThemes", []);
 

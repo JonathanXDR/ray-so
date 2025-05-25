@@ -21,7 +21,7 @@ import {
   PlusCircleIcon,
   TrashIcon,
 } from "@raycast/icons";
-import SelectionArea, { SelectionEvent } from "@viselect/react";
+import { SelectionArea, SelectionEvent } from "@viselect/react";
 import copy from "copy-to-clipboard";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -184,12 +184,10 @@ export default function Snippets() {
     setToastMessage("Copied URL to clipboard!");
   }, [makeQueryString]);
 
-  const raycastProtocol = getRaycastFlavor();
-
-  const handleAddToRaycast = React.useCallback(
-    () => router.replace(`${raycastProtocol}://snippets/import?${makeQueryString()}`),
-    [router, makeQueryString, raycastProtocol],
-  );
+  const handleAddToRaycast = React.useCallback(async () => {
+    const raycastProtocol = await getRaycastFlavor();
+    router.replace(`${raycastProtocol}://snippets/import?${makeQueryString()}`);
+  }, [router, makeQueryString]);
 
   React.useEffect(() => {
     setIsTouch(isTouchDevice());

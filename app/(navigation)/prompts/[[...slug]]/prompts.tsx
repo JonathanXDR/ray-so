@@ -1,12 +1,15 @@
 "use client";
 
 import { AiModel } from "@/api/ai";
+import { Extension } from "@/api/store";
+import { AIExtension } from "@/components/ai-extension";
 import { Button } from "@/components/button";
 import { ButtonGroup } from "@/components/button-group";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/dropdown-menu";
 import { Kbd, Kbds } from "@/components/kbd";
 import { NavigationActions } from "@/components/navigation";
 import { ScrollArea } from "@/components/scroll-area";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/tooltip";
 import { isTouchDevice } from "@/utils/isTouchDevice";
 import { useSectionInView, useSectionInViewObserver } from "@/utils/useSectionInViewObserver";
 import * as Collapsible from "@radix-ui/react-collapsible";
@@ -19,9 +22,10 @@ import {
   MinusCircleIcon,
   PlusCircleIcon,
   StarsIcon,
+  StarsSquareIcon,
   TrashIcon,
 } from "@raycast/icons";
-import SelectionArea, { SelectionEvent } from "@viselect/react";
+import { SelectionArea, SelectionEvent } from "@viselect/react";
 import copy from "copy-to-clipboard";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -36,9 +40,10 @@ import styles from "./prompts.module.css";
 
 type Props = {
   models: AiModel[];
+  extensions: Extension[];
 };
 
-export function Prompts({ models }: Props) {
+export function Prompts({ models, extensions }: Props) {
   const [enableViewObserver, setEnableViewObserver] = React.useState(false);
   useSectionInViewObserver({ headerHeight: 50, enabled: enableViewObserver });
 
@@ -336,25 +341,44 @@ export function Prompts({ models }: Props) {
                       {category.prompts.map((prompt, index) => {
                         const isSelected = selectedPrompts.some((selectedPrompt) => selectedPrompt.id === prompt.id);
                         const model = models?.find((m) => m.id === prompt.model);
+                        const hasAIExtensions = prompt.prompt.includes("{id=") && prompt.prompt.includes("@");
                         return (
                           <ContextMenu.Root key={prompt.id}>
                             <ContextMenu.Trigger>
                               <div
-                                className={`${styles.item} selectable`}
+                                className={`${styles.item} selectable group`}
                                 data-selected={isSelected}
                                 data-key={`${category.slug}-${index}`}
                               >
                                 <div className={styles.promptTemplate}>
                                   <ScrollArea>
-                                    <pre
-                                      className={styles.template}
-                                      dangerouslySetInnerHTML={{
-                                        __html: prompt.prompt.replace(
-                                          /\{[^}]+\}/g,
-                                          `<span class="${styles.placeholder}">$&</span>`,
-                                        ),
-                                      }}
-                                    ></pre>
+                                    <pre className={styles.template}>
+                                      {prompt.prompt.split(/(@[a-zA-Z0-9-]+\{id=[^}]+\})/).map((part, index) => {
+                                        const match = part.match(/@([a-zA-Z0-9-]+)\{id=([^}]+)\}/);
+                                        if (match) {
+                                          const extension = extensions.find((e) => e.id === match[2]);
+                                          return (
+                                            <AIExtension
+                                              variant="secondary"
+                                              key={index}
+                                              extension={extension}
+                                              fallback={match[1]}
+                                            />
+                                          );
+                                        }
+                                        return (
+                                          <span
+                                            key={index}
+                                            dangerouslySetInnerHTML={{
+                                              __html: part.replace(
+                                                /\{[^}]+\}/g,
+                                                `<span class="${styles.placeholder}">$&</span>`,
+                                              ),
+                                            }}
+                                          />
+                                        );
+                                      })}
+                                    </pre>
                                   </ScrollArea>
                                 </div>
                                 <div className={styles.prompt}>
@@ -382,7 +406,16 @@ export function Prompts({ models }: Props) {
                                       {model?.name}
                                     </span>
                                   ) : null}
-                                  <CreativityIcon creativity={prompt.creativity} />
+                                  {prompt.creativity ? <CreativityIcon creativity={prompt.creativity} /> : null}
+
+                                  {hasAIExtensions ? (
+                                    <Tooltip>
+                                      <TooltipTrigger>
+                                        <StarsSquareIcon />
+                                      </TooltipTrigger>
+                                      <TooltipContent>Includes AI Extensions</TooltipContent>
+                                    </Tooltip>
+                                  ) : null}
                                 </div>
                               </div>
                             </ContextMenu.Trigger>

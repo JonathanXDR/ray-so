@@ -17,11 +17,11 @@ interface ResizableFrameProps extends PropsWithChildren {
 let maxWidth = 920;
 let minWidth = 520;
 
-const ResizableFrame: React.FC<ResizableFrameProps> = ({ children, files, onChangeFile }) => {
-  const currentHandleRef = useRef<Handle>();
+const ResizableFrame: React.FC<PropsWithChildren> = ({ children }) => {
+  const currentHandleRef = useRef<Handle>(undefined);
   const windowRef = useRef<HTMLDivElement>(null);
-  const startWidthRef = useRef<number>();
-  const startXRef = useRef<number>();
+  const startWidthRef = useRef<number>(undefined);
+  const startXRef = useRef<number>(undefined);
   const [windowWidth, setWindowWidth] = useAtom(windowWidthAtom);
   const [isResizing, setResizing] = useState(false);
   const resetWindowWidthRef = useRef<HTMLDivElement>(null);

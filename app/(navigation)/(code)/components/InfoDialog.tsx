@@ -39,7 +39,7 @@ export function InfoDialog() {
             <p>
               The project is Open Source and{" "}
               <a href="https://github.com/raycast/ray-so" className="text-gray-12 underline underline-offset-2">
-                available on Github
+                available on GitHub
               </a>
               .
             </p>
@@ -67,7 +67,7 @@ export function InfoDialog() {
               <Shortcut keys={["C"]}>Change colors</Shortcut>
               <Shortcut keys={["B"]}>Toggle background</Shortcut>
               <Shortcut keys={["D"]}>Toggle dark mode</Shortcut>
-              <Shortcut keys={["N"]}>Toggle line number</Shortcut>
+              <Shortcut keys={["N"]}>Toggle line numbers</Shortcut>
               <Shortcut keys={["P"]}>Change padding</Shortcut>
               <Shortcut keys={["L"]}>Select language</Shortcut>
               <Shortcut keys={["⌥", "click"]}>Highlight line</Shortcut>

@@ -62,7 +62,7 @@ function SingleFileExportFrame({
   ephemeralCode: string;
   doneCallback: (elem: HTMLDivElement) => void;
 }) {
-  const ephemeralRef = useRef<HTMLDivElement>(null);
+  const ephemeralRef = useRef<HTMLDivElement>(null!);
 
   useEffect(() => {
     const handle = requestAnimationFrame(() => {

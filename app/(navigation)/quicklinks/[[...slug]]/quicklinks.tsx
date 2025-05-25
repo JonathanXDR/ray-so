@@ -1,17 +1,18 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
-import { useSectionInView, useSectionInViewObserver } from "@/utils/useSectionInViewObserver";
-import SelectionArea, { SelectionEvent } from "@viselect/react";
-import { Category, Quicklink, categories as originalCategories } from "../quicklinks";
-import { extractQuicklinks } from "../utils/extractQuicklinks";
-import { addToRaycast, copyData, downloadData, makeUrl } from "../utils/actions";
-import copy from "copy-to-clipboard";
-import { isTouchDevice } from "../utils/isTouchDevice";
-import styles from "./quicklinks.module.css";
-import { ButtonGroup } from "@/components/button-group";
+import { getRaycastFlavor } from "@/app/RaycastFlavor";
 import { Button } from "@/components/button";
+import { ButtonGroup } from "@/components/button-group";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/dropdown-menu";
+import { Input, InputSlot } from "@/components/input";
+import { Kbd, Kbds } from "@/components/kbd";
+import { NavigationActions } from "@/components/navigation";
+import { ScrollArea } from "@/components/scroll-area";
+import { toast } from "@/components/toast";
+import { shortenUrl } from "@/utils/common";
+import { isTouchDevice } from "@/utils/isTouchDevice";
+import { useSectionInView, useSectionInViewObserver } from "@/utils/useSectionInViewObserver";
+import * as Collapsible from "@radix-ui/react-collapsible";
 import {
   ChevronDownIcon,
   CopyClipboardIcon,
@@ -22,28 +23,35 @@ import {
   StarsIcon,
   TrashIcon,
 } from "@raycast/icons";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/dropdown-menu";
-import { ScrollArea } from "@/components/scroll-area";
-import { Instructions } from "../components/Instructions";
-import * as Collapsible from "@radix-ui/react-collapsible";
-import { NavigationActions } from "@/components/navigation";
-import { Kbd, Kbds } from "@/components/kbd";
+import { SelectionArea, SelectionEvent } from "@viselect/react";
+import copy from "copy-to-clipboard";
+import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 import { InfoDialog } from "../components/InfoDialog";
+import { Instructions } from "../components/Instructions";
 import { QuicklinkComponent } from "../components/quicklink";
-import { shortenUrl } from "@/utils/common";
-import { toast } from "@/components/toast";
-import { Input, InputSlot } from "@/components/input";
-import { getRaycastFlavor } from "@/app/RaycastFlavor";
+import { Category, Quicklink, categories as originalCategories } from "../quicklinks";
+import { addToRaycast, copyData, downloadData, makeUrl } from "../utils/actions";
+import { extractQuicklinks } from "../utils/extractQuicklinks";
+import styles from "./quicklinks.module.css";
 
 export function Quicklinks() {
   const [enableViewObserver, setEnableViewObserver] = React.useState(false);
   useSectionInViewObserver({ headerHeight: 50, enabled: enableViewObserver });
   const [search, setSearch] = React.useState("");
 
+  const [raycastProtocol, setRaycastProtocol] = React.useState("");
+
+  React.useEffect(() => {
+    async function fetchRaycastProtocol() {
+      const protocol = await getRaycastFlavor();
+      setRaycastProtocol(protocol);
+    }
+    fetchRaycastProtocol();
+  }, []);
+
   const [categories, setCategories] = React.useState<Category[]>(originalCategories);
-  // The current flavor of Raycast is saved in localStorage,
-  // so we need to convert all links on the client to not get hydration errors
-  const raycastProtocol = getRaycastFlavor();
+
   useEffect(() => {
     const flavoredCategories = originalCategories.map((category) => {
       return {
